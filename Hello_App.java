@@ -1,12 +1,14 @@
+import java.util.Scanner;
+
 public class Hello_App {
     public static void main(String[] args) {
-        // Check if an argument was actually provided
-        if (args.length > 0) {
-            String name = args[0];
-            System.out.println("Hello, " + name + "!");
-        } else {
-            // Fallback if no name is provided
-            System.out.println("Hello World!");
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter your name (or press Enter for default): ");
+        String name = scanner.nextLine();
+        if (name.trim().isEmpty()) {
+            name = "World";
         }
+        System.out.println("Hello, " + name + "!");
+        scanner.close();
     }
 }
