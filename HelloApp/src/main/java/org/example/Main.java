@@ -1,16 +1,13 @@
-package org.example;
-import java.util.Scanner;
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter your name (or press Enter for default): ");
-        String name = scanner.nextLine();
-        if (name.trim().isEmpty()) {
-            name = "World";
+public class HelloApp {
+    public static void main(String[] args) {
+        // Check if any arguments were provided
+        if (args.length > 0) {
+            // Join all arguments with a comma and space
+            String names = String.join(", ", args);
+            System.out.println("Hello, " + names + "!");
+        } else {
+            // Default message if no arguments are passed
+            System.out.println("Hello, World!");
         }
-        System.out.println("Hello, " + name + "!");
-        scanner.close();
     }
 }
